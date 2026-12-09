@@ -1,5 +1,5 @@
 # piM5-riesgo-crediticio
-# -->Importante: 
+> **Importante:**
 * Tanto algunos archivos generados de manera local como los commits y el reflejo en GitHub de la exportación al repositorio mantienen una fecha crítica comprendida en la semana de entrega, ya que me ví en una situación particular de tener que cambiar de computadora en el fin de semana previo por cuestiones personales laborales; por tanto, me llevó tiempo recuperar el trabajo avanzado, incluso tuve que comenzar algunos de cero para mayor comodidad, como por ejemplo el repositorio en GitHub. Dejo esto en claro, para una mayor transparencia y que se dé a entender el por qué de las fechas de carga de los archivos. Desde ya, gracias por la comprensión.
 * Ahora sí, paso a explicar el recorrido del Proyecto INtegrador M5:
  
