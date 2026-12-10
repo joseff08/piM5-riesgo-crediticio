@@ -37,7 +37,7 @@ En esta etapa construí la preparación de variables para el modelado y se entre
   * 'categoric ordinales': imputación con 'SimpleImputer(strategy="most_frequent")' y codificación con 'OrdinalEncoder' respetando el orden de categorías.
 * **Salida:** retorno de los conjuntos de datos de entrenamiento y evaluación listos para el entrenamiento.
 
-### 2. Modelamiento y evaluación (`mlops_pipeline/src/model_training_evaluation.py` — `V1.0.1`)
+### 2. Modelamiento y evaluación ('mlops_pipeline/src/model_training_evaluation.py' — 'V1.0.1')
 * **Funciones reutilizables:**
   * 'build_model': estandariza la instanciación y configuración de los estimadores supervisados.
   * 'summarize_classification': calcula métricas clave para clasificación binaria desbalanceada, incluyendo **ROC-AUC**, **F1** y **Precision-Recall** ('PR_AUC'), junto con *Accuracy*, *Precision*, *Recall* y matriz de confusión.
