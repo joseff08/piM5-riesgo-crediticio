@@ -1,4 +1,4 @@
-# piM5-riesgo-crediticio
+# piM5-riesgo-crediticio - Josefina Ballay DSPT09
 > **Importante:**
 * Tanto algunos archivos generados de manera local como los commits y el reflejo en GitHub de la exportación al repositorio mantienen una fecha crítica comprendida en la semana de entrega, ya que me ví en una situación particular de tener que cambiar de computadora en el fin de semana previo por cuestiones personales laborales; por tanto, me llevó tiempo recuperar el trabajo avanzado, incluso tuve que comenzar algunos de cero para mayor comodidad, como por ejemplo el repositorio en GitHub. Dejo esto en claro, para una mayor transparencia y que se dé a entender el por qué de las fechas de carga de los archivos. Desde ya, gracias por la comprensión.
 * Ahora sí, paso a explicar el recorrido del Proyecto INtegrador M5:
@@ -42,3 +42,28 @@ En esta etapa construí la preparación de variables para el modelado y se entre
   * 'build_model': estandariza la instanciación y configuración de los estimadores supervisados.
   * 'summarize_classification': calcula métricas clave para clasificación binaria desbalanceada, incluyendo **ROC-AUC**, **F1** y **Precision-Recall** ('PR_AUC'), junto con *Accuracy*, *Precision*, *Recall* y matriz de confusión.
 * **Comparación y selección del modelo:** entrenamiento de múltiples modelos supervisados, generación de tabla resumen y gráficos comparativos de métricas y curvas, y selección justificada del modelo de mejor performance.
+
+## Avance 3 — Monitoreo, Detección de Data Drift y Tablero en Streamlit
+
+En esta etapa se cerró el flujo operativo del pipeline incorporando el monitoreo estadístico de estabilidad de variables, una interfaz interactiva para la exploración visual del *data drift* y la documentación integral del proyecto, manteniendo el desarrollo en la rama 'developer' y su integración hacia 'main'.
+
+### 1. Caso de negocio y principales hallazgos
+* **Objetivo del negocio:** evaluar el riesgo crediticio sobre 'Base_de_datos.csv' (10.763 registros y 23 variables) para anticipar el cumplimiento de pago ('Pago_atiempo') y respaldar decisiones de originación y seguimiento de cartera.
+* **Desbalanceo de clases:** la variable objetivo 'Pago_atiempo' presenta una marcada asimetría (~95,25 % en clase '1' frente a ~4,75 % en clase '0'), por lo que la evaluación y el seguimiento se apoyan en métricas adecuadas como **ROC-AUC**, **F1** y **Precision-Recall** ('PR_AUC').
+* **Calidad y consistencia de datos:** a lo largo del pipeline se abordaron valores faltantes concentrados en ingresos y saldos, además de valores inválidos en 'tendencia_ingresos', asegurando transformaciones limpias y libres de fuga de información (*data leakage*) mediante 'ft_engineering.py'.
+* **Importancia del monitoreo:** el seguimiento continuo de las distribuciones permite detectar desplazamientos en variables financieras o de perfil antes de que afecten el desempeño del modelo en producción.
+
+### 2. Monitoreo y detección de Data Drift ('mlops_pipeline/src/model_monitoring.py')
+* **Métricas estadísticas implementadas:**
+  * **PSI (*Population Stability Index*):** cuantifica el cambio en la distribución por cuantiles tanto en variables numéricas como en variables categóricas.
+  * **Test de Kolmogorov-Smirnov ('ks_2samp'):** evalúa diferencias significativas entre la distribución de referencia y la actual en variables numéricas mediante estadístico 'KS' y *p-value*.
+* **Diagnóstico y simulación:** generación de una tabla resumen ordenada por alertas detectadas ('Drift_Detectado') según umbrales configurables ('psi_umbral' y 'ks_alpha'), junto con funciones para simular desplazamientos en lotes actuales y graficar comparativas de densidad o proporciones por variable.
+
+### 3. Aplicación interactiva en Streamlit ('app_streamlit.py')
+* **Controles dinámicos:** configuración desde la barra lateral de la proporción de datos de referencia, el factor de simulación de *drift* y el umbral PSI de alerta, además de la opción de cargar un archivo '.csv' externo.
+* **Visualización del monitoreo:** indicadores ejecutivos (registros de referencia, registros actuales y total de variables con *drift*), tabla diagnóstica completa y gráficos comparativos por variable seleccionada.
+
+### 4. Flujo reproducible y ejecución
+1. **Instalar dependencias:**
+   ```bash
+   pip install -r requirements.txt
