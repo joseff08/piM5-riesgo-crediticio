@@ -1,2 +1,4 @@
 ﻿.venv
 Base_de_datos.csv
+__pycache__/
+*.py[cod]
