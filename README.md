@@ -21,3 +21,24 @@
 ## Entorno y ejecución
 Crear y activar el entorno virtual ('.venv') e instalar dependencias:
     " pip install -r requirements.txt"
+
+
+## Avance 2 — Ingeniería de Características, Modelamiento y Evaluación ('V1.1.0' / 'V1.0.1')
+
+En esta etapa construí la preparación de variables para el modelado y se entrenaron y evaluaron los primeros clasificadores supervisados sobre 'Base_de_datos.csv' (variable objetivo 'Pago_atiempo'), manteniendo el flujo de trabajo en 'developer' y su integración hacia 'main'.
+
+### 1. Ingeniería de características ('mlops_pipeline/src/ft_engineering.py' — 'V1.1.0')
+* **Limpieza y normalización:** estandarización de nulos encubiertos, eliminación de duplicados, tratamiento de 'fecha_prestamo' y depuración de valores inválidos en 'tendencia_ingresos' para conservar el orden categórico ('Decreciente', 'Estable', 'Creciente') o imputar faltantes.
+* **Variables derivadas:** incorporación de características financieras (como 'ratio_cuota_salario' con control de división por cero) evitando fuga de información.
+* **Partición estratificada:** división en conjuntos de entrenamiento y evaluación ('train_test_split' con 'stratify=y') para respetar el desbalanceo de 'Pago_atiempo'.
+* **Pipeline con 'ColumnTransformer':**
+  * 'numeric': imputación con 'SimpleImputer(strategy="median")'.
+  * 'categoric': imputación con 'SimpleImputer(strategy="most_frequent")' y codificación con 'OneHotEncoder(handle_unknown="ignore")'.
+  * 'categoric ordinales': imputación con 'SimpleImputer(strategy="most_frequent")' y codificación con 'OrdinalEncoder' respetando el orden de categorías.
+* **Salida:** retorno de los conjuntos de datos de entrenamiento y evaluación listos para el entrenamiento.
+
+### 2. Modelamiento y evaluación (`mlops_pipeline/src/model_training_evaluation.py` — `V1.0.1`)
+* **Funciones reutilizables:**
+  * 'build_model': estandariza la instanciación y configuración de los estimadores supervisados.
+  * 'summarize_classification': calcula métricas clave para clasificación binaria desbalanceada, incluyendo **ROC-AUC**, **F1** y **Precision-Recall** ('PR_AUC'), junto con *Accuracy*, *Precision*, *Recall* y matriz de confusión.
+* **Comparación y selección del modelo:** entrenamiento de múltiples modelos supervisados, generación de tabla resumen y gráficos comparativos de métricas y curvas, y selección justificada del modelo de mejor performance.
