@@ -67,3 +67,16 @@ En esta etapa se cerró el flujo operativo del pipeline incorporando el monitore
 1. **Instalar dependencias:**
    ```bash
    pip install -r requirements.txt
+
+## Avance 4: Despliegue con FastAPI y Docker
+
+Se implementó y validó el despliegue del modelo de clasificación de riesgo crediticio ('Pago_atiempo') mediante una API REST con **FastAPI** y contenedorización con **Docker**.
+
+### Componentes implementados
+- **API de inferencia ('mlops_pipeline/src/model_deploy.py'):** expone los endpoints '/health' (verificación del estado del servicio) y '/predict' (predicción sobre nuevas solicitudes), y genera la documentación interactiva en '/docs'.
+- **Contenedorización ('Dockerfile' y 'requirements.txt'):** define el entorno sobre 'python:3.11-slim', instala las dependencias necesarias del proyecto, copia la estructura modular ('mlops_pipeline'), la aplicación ('app_streamlit.py') y los datos, y levanta Uvicorn en el puerto '8000'.
+
+### Ejecución y validación local
+1. Construir la imagen desde la raíz del proyecto:
+   ```bash
+   docker build -t riesgo-crediticio-api .
